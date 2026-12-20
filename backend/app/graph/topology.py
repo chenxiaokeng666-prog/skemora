@@ -317,6 +317,8 @@ def build_graph(model_id: str, spec, tensors: list, available: bool, note: str |
       conf="verified" if available else "config", collapsed=len(layers),
       ev="repeated block — expand one layer below")
 
+    if rep_layer is not None and layers and rep_layer not in layers:
+        raise ValueError(f"Layer {rep_layer} out of range (valid: {layers[0]}..{layers[-1]})")
     rep = rep_layer if rep_layer is not None else (layers[0] if layers else 0)
     if rep_layer is None and is_moe:
         moe_layers = sorted({t.layer for t in text_tensors if t.layer is not None and t.category in ("moe_router", "moe_expert")})
